@@ -46,12 +46,15 @@
 
     <section>
         <div class="contenedor-formulario">
-            <form action="https://formsubmit.co/asociacion.uc3base@uc3m.es" method="POST" class="formulario-base">
+            <form id="formUnirse" action="https://formsubmit.co/asociacion.uc3base@uc3m.es" method="POST" class="formulario-base">
                 
-                <input type="hidden" name="_next" value="https://uc3-base.github.io/pages/contacto.html">
+                <!-- Solo se usa si el navegador no ejecuta JavaScript: vuelve a la página y muestra el aviso de enviado -->
+                <input type="hidden" name="_next" value="https://uc3-base.github.io/pages/contacto.html?enviado=1#formUnirse">
                 <input type="hidden" name="_subject" value="🚀 Nuevo mensaje web: Alguien quiere unirse">
                 <input type="hidden" name="_captcha" value="false">
                 <input type="hidden" name="_template" value="table">
+                <!-- Trampa anti-spam (honeypot): las personas no la ven; si un bot la rellena, FormSubmit descarta el envío -->
+                <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 
                 <div class="fila-doble">
                     <div>
@@ -87,6 +90,9 @@
                 <textarea id="mensaje" name="mensaje" rows="5" placeholder="¿Qué estudias? ¿Tienes experiencia previa? ¿Por qué quieres unirte?" required></textarea>
 
                 <button type="submit" class="boton-full">ENVIAR SOLICITUD</button>
+
+                <!-- Aquí aparece el mensaje de "solicitud enviada" o de error -->
+                <div id="estadoEnvio" class="estado-envio" role="status" aria-live="polite" hidden></div>
             </form>
         </div>
     </section>
@@ -153,6 +159,56 @@
 
         botonMenu.addEventListener('click', () => {
             menu.classList.toggle('activado');
+        });
+
+        // --- ENVÍO DEL FORMULARIO SIN SALIR DE LA PÁGINA ---
+        const formUnirse = document.getElementById('formUnirse');
+        const estadoEnvio = document.getElementById('estadoEnvio');
+        const botonEnviar = formUnirse.querySelector('button[type="submit"]');
+
+        function mostrarEstado(tipo, texto) {
+            estadoEnvio.className = 'estado-envio ' + tipo;
+            estadoEnvio.textContent = texto;
+            estadoEnvio.hidden = false;
+            estadoEnvio.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        // Caso sin JavaScript: FormSubmit redirige con ?enviado=1
+        if (new URLSearchParams(window.location.search).get('enviado') === '1') {
+            mostrarEstado('ok', '✅ ¡Solicitud enviada! Gracias por tu interés en UC3-BASE. Te responderemos pronto a tu correo.');
+        }
+
+        formUnirse.addEventListener('submit', async (evento) => {
+            evento.preventDefault(); // Evita la recarga de la página
+
+            const textoBoton = botonEnviar.textContent;
+            botonEnviar.disabled = true;
+            botonEnviar.textContent = 'ENVIANDO...';
+            estadoEnvio.hidden = true;
+
+            try {
+                const urlAjax = formUnirse.action.replace('formsubmit.co/', 'formsubmit.co/ajax/');
+                const respuesta = await fetch(urlAjax, {
+                    method: 'POST',
+                    headers: { 'Accept': 'application/json' },
+                    body: new URLSearchParams(new FormData(formUnirse))
+                });
+                const datos = await respuesta.json().catch(() => ({}));
+
+                if (respuesta.ok && String(datos.success) === 'true') {
+                    const nombre = formUnirse.nombre.value.trim();
+                    formUnirse.reset();
+                    mostrarEstado('ok', '✅ ¡Solicitud enviada' + (nombre ? ', ' + nombre : '') + '! Gracias por tu interés en UC3-BASE. Te responderemos pronto a tu correo.');
+                } else {
+                    throw new Error(datos.message || ('código ' + respuesta.status));
+                }
+            } catch (error) {
+                console.error('Error al enviar el formulario:', error);
+                mostrarEstado('error', '❌ No se ha podido enviar la solicitud (' + error.message + '). Inténtalo de nuevo en unos minutos o escríbenos a asociacion.uc3base@uc3m.es.');
+            } finally {
+                botonEnviar.disabled = false;
+                botonEnviar.textContent = textoBoton;
+            }
         });
     </script>
 

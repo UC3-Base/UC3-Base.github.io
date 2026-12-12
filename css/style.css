@@ -515,6 +515,33 @@ form input:focus, form textarea:focus {
     background-color: #c21c24; /* Rojo más vivo al pasar el ratón */
 }
 
+.boton-full:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+/* Mensaje de resultado del formulario (enviado / error) */
+.estado-envio {
+    margin-top: 20px;
+    padding: 15px 18px;
+    border-radius: 4px;
+    border-left: 4px solid;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.estado-envio.ok {
+    background-color: rgba(46, 160, 67, 0.12);
+    border-color: #2ea043;
+    color: #d6f5dc;
+}
+
+.estado-envio.error {
+    background-color: rgba(194, 28, 36, 0.12);
+    border-color: #c21c24;
+    color: #ffd6d8;
+}
+
 /* Ajuste móvil para que no se rompa la doble columna */
 @media (max-width: 600px) {
     .fila-doble {
