@@ -128,7 +128,7 @@ header {
         rgba(0,0,0,0.6) 60%,  /* MEDIO: Se oscurece un poco para leer el texto. */
         rgba(0,0,0,1) 100%    /* ABAJO: NEGRO PURO SÓLIDO (1). Se funde con la web. */
         ), 
-        url('../img/planeta.jpg'); /* Tu foto nueva */
+        url('../img/planeta-1920.jpg'); /* Tu foto nueva */
     
     background-size: cover;
     background-position: center;
@@ -1618,7 +1618,7 @@ form input:focus, form textarea:focus {
     padding: 0 20px;
     
     /* Fondo oscuro espacial */
-    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)), url('../img/planeta.jpg');
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)), url('../img/planeta-1920.jpg');
     background-size: cover;
     background-position: center;
     background-attachment: fixed; /* Parallax */

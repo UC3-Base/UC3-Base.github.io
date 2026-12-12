@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://uc3-base.github.io/sitemap.xml
