@@ -37,18 +37,26 @@ Nuevo diseño orientado a la documentación técnica sin saturar visualmente:
 
 ```text
 /
-├── index.html          # Portada (Hero, Resumen, CTA)
-├── README.md           # Documentación del proyecto
+├── index.html          # Portada (Hero, Resumen, CTA) + datos estructurados (JSON-LD)
+├── 404.html            # Página de error para rutas que no existen
+├── robots.txt          # Indica a los buscadores dónde está el sitemap
+├── sitemap.xml         # Lista de páginas para Google (actualizar <lastmod> al cambiar contenido)
 ├── css/
-│   └── style.css       # Hoja de estilos global (Variables, Grid, Responsive)
-├── js/
-│   └── (Scripts inline en HTML por el momento)
+│   └── style.css       # Hoja de estilos global (se enlaza como style.css?v=N)
 ├── img/
-│   ├── LOGO_UC3M-BASE.png
-│   ├── member_placeholder.webp  # Imagen genérica para miembros
-│   ├── planeta.jpg              # Fondo de cabeceras
-│   └── (Otras imágenes de proyectos)
+│   ├── logo-512.png             # Logo optimizado (cabecera y pie)
+│   ├── favicon-48.png / favicon-192.png / apple-touch-icon.png
+│   ├── og-image.png             # Imagen al compartir en redes (1200x630)
+│   ├── planeta-1920.jpg         # Fondo de cabeceras
+│   └── (fotos de miembros, proyectos y logos de colaboradores)
 └── pages/
     ├── equipo.html     # Panel de miembros (Sliders + Animaciones)
     ├── proyectos.html  # Fichas técnicas con acordeones
-    └── contacto.html   # Formulario y vías de contacto
+    └── contacto.html   # Formulario de unión (FormSubmit vía AJAX con mensaje de confirmación)
+```
+
+## 🔧 Mantenimiento
+
+* **Cambios en `css/style.css`:** subir el número de versión `?v=N` en las cuatro páginas para que los navegadores no usen la copia antigua.
+* **Imágenes nuevas:** redimensionarlas al tamaño en que se muestran antes de subirlas (las fotos de miembros, máx. ~400 px).
+* **Originales a alta resolución:** se guardan en `_originales/` (excluida de Git, no se publica).
